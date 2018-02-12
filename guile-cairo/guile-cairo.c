@@ -2499,7 +2499,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_get_data, "cairo-image-surface-get-da
   scm_cairo_surface_flush (surf);
 
   csurf = scm_to_cairo_surface (surf);
-  height = cairo_image_surface_get_format (csurf);
+  height = cairo_image_surface_get_height (csurf);
   stride = cairo_image_surface_get_stride (csurf);
   ptr = cairo_image_surface_get_data (csurf);
 
@@ -2529,7 +2529,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_set_data, "cairo-image-surface-set-da
   scm_t_uint8 *data_ptr;
 
   csurf = scm_to_cairo_surface (surf);
-  height = cairo_image_surface_get_format (csurf);
+  height = cairo_image_surface_get_height (csurf);
   stride = cairo_image_surface_get_stride (csurf);
   ptr = cairo_image_surface_get_data (csurf);
 
