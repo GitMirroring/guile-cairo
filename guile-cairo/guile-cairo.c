@@ -508,12 +508,15 @@ SCM_DEFINE_PUBLIC (scm_cairo_set_dash, "cairo-set-dash", 3, 0, 0,
                                    0, 1<<27);
   dashes = scm_malloc (ndashes * sizeof(double));
   scm_dynwind_free (dashes);
-    
+
+  for (int i=0; i<ndashes; ++i)
+      dashes[i] = scm_to_double (scm_c_vector_ref (sdashes, i));
+
   cairo_set_dash (scm_to_cairo (ctx),
                   dashes, ndashes, scm_to_double (offset));
 
   scm_dynwind_end ();
-    
+
   CCHKRET (ctx, SCM_UNSPECIFIED);
 }
 
