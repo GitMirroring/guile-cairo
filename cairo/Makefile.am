@@ -39,11 +39,10 @@ install-data-local: Makefile config.scm.in
 uninstall-local:
 	rm -f $(DESTDIR)$(moduledir)/config.scm
 
-CAIRO_SRC_DIR=~/src/gnome2/cairo
 cairo-procedures.txt.update:
 	echo "Generated from upstream documentation; see COPYING.docs for info." \
 	  > $(srcdir)/cairo-procedures.txt
-	$(top_srcdir)/doc/docbook-to-guile-doc $(CAIRO_SRC_DIR)/doc/public/xml/*.xml \
+	$(top_srcdir)/doc/docbook-to-guile-doc $(CAIRO_XML_DIR)/*.xml \
 	  >> $(srcdir)/cairo-procedures.txt
 
 CLEANFILES = config.scm

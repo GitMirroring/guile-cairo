@@ -43,7 +43,7 @@ guile-cairo-html:
 include generate-docs.mk
 
 GUILE = $(top_builddir)/env guile
-cairo_docbook_xml_wildcard = ~/src/gnome2/cairo/doc/public/xml/cairo*.xml
+cairo_docbook_xml_wildcard = $(CAIRO_XML_DIR)/cairo*.xml
 docbook_xml_files = $(wildcard $(cairo_docbook_xml_wildcard))
 GTK_DOC_DEFUN_HEURISTICS_METHOD = heuristics
 GTK_DOC_DEFUN_HEURISTICS_ARGS = (cairo)

@@ -86,6 +86,8 @@ PKG_CHECK_MODULES(CAIRO, cairo >= 1.2.0)
 AC_SUBST(CAIRO_LIBS)
 AC_SUBST(CAIRO_CFLAGS)
 
+AC_ARG_VAR(CAIRO_XML_DIR, [path to Cairo *.xml documentation])
+
 AC_CONFIG_FILES(
 Makefile
 guile-cairo.pc

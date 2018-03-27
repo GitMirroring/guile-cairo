@@ -111,7 +111,10 @@ objects like cairo_font_options_t.
 Known bugs
 ==================
 
-(Reported by CK Jester-Young) The documentation for cairo-pdf-surface-create specifies the arguments as (filename width-in-points height-in-points). In actuality, it's (sx sy [filename]), where an unspecified filename means the output is sent to the current output port.
+(Reported by CK Jester-Young) The documentation for cairo-pdf-surface-create
+specifies the arguments as (filename width-in-points height-in-points). In
+actuality, it's (sx sy [filename]), where an unspecified filename means the
+output is sent to the current output port.
 
 
 Copying Guile-Cairo
