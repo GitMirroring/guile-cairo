@@ -20,7 +20,7 @@ A pasteable introduction to using Guile-Cairo
 ;; Cairo procedures all start with `cairo-'
 
 (cairo-version-string)
-;; => "1.10.2"
+;; => "1.14.8"
 
 ;; For most useful things, you have to make a surface first
 
@@ -106,6 +106,12 @@ already-allocated structure to fill. Additionally there are
 scm_take_TYPE functions that will take ownership of the pointer in
 question, for example for constructors and for non-refcounted opaque
 objects like cairo_font_options_t.
+
+
+Known bugs
+==================
+
+(Reported by CK Jester-Young) The documentation for cairo-pdf-surface-create specifies the arguments as (filename width-in-points height-in-points). In actuality, it's (sx sy [filename]), where an unspecified filename means the output is sent to the current output port.
 
 
 Copying Guile-Cairo

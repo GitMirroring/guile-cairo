@@ -4,6 +4,21 @@ Guile-Cairo NEWS
 Guile-Cairo wraps the Cairo graphics library for Guile Scheme.
 
 
+guile-cairo 1.9.92 -- 2018-04-04
+================================
+
+* This version includes bug fixes to cairo-matrix-translate, cairo-pop-group,
+  cairo-surface-get-device, cairo-set-dash.
+
+  The names of cairo-make-scale-matrix and cairo-make-rotate-matrix have been
+  fixed to cairo-matrix-scale cairo-matrix-rotate, following the original C
+  names.
+
+  The following new functions have been added: cairo-destroy,
+  cairo-surface-destroy, cairo-image-surface-create-for-data,
+  cairo-image-surface-get-data, cairo-image-surface-set-data.
+
+
 guile-cairo 1.9.91 -- 2011-11-22
 ================================
 
