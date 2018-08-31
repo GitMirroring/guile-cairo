@@ -2,5 +2,5 @@
 
 set -e
 autoreconf -vif
-./configure "$@"
-echo "Now type 'make' to compile $package."
+echo
+echo "Now run ./configure [--prefix=/your/prefix]"
