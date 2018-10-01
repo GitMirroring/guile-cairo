@@ -2,6 +2,10 @@
   '((h2 "news")
 
     (news
+     (@ (date "1 October 2018")
+        (title "Guile-Cairo 1.10.0 available"))
+     "Guile-Cairo 1.10.0 has been released.  This is a maintenance release.")
+    (news
      (@ (date "22 November 2011")
         (title "Guile-Cairo moved to savannah; 1.9.91 available"))
      "Guile-Cairo has changed hosting providers, moving to "
@@ -46,7 +50,7 @@ up for commit mails!"))
      (@ (date "17 July 2007")
         (title "Guile-Cairo 1.3.93 available"))
      "Guile-Cairo 1.3.93 has been released, featuring " (rlink "docs/" "documentation") ".")
-    
+
     (news
      (@ (date "12 June 2007")
         (title "Guile-Cairo 1.3.92 available"))

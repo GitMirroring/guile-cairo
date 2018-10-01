@@ -4,6 +4,12 @@ Guile-Cairo NEWS
 Guile-Cairo wraps the Cairo graphics library for Guile Scheme.
 
 
+guile-cairo 1.10.0 -- 2018-10-01
+================================
+
+* Released to get out the fixes made since 1.4.1.
+
+
 guile-cairo 1.9.92 -- 2018-04-04
 ================================
 

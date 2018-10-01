@@ -1,7 +1,9 @@
 define(GUILE_CAIRO_CONFIGURE_COPYRIGHT,[[
 
-Copyright (C) 2007, 2011 Andy Wingo <wingo@pobox.com>
-Copyright (C) 2018, Daniel Llorens <daniel.llorens@bluewin.ch>
+Copyright (C) 2007, 2011-2012, 2014, 2017 Andy Wingo <wingo@pobox.com>
+Copyright (C) 2011 Patrick Bernaud <patrickb@chez.com>
+Copyright (C) 2018 Daniel Llorens <daniel.llorens@bluewin.ch>
+Copyright (C) 2018 David Pirotte <david@altosw.be>
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Lesser General Public License as
@@ -20,9 +22,12 @@ License along with this program.  If not, see
 ]])
 
 AC_PREREQ(2.52)
-AC_INIT([guile-cairo], [1.10.0])
 
+AC_INIT([guile-cairo],
+        m4_esyscmd([build-aux/git-version-gen --match v1.10.0\* .tarball-version]),
+        [bug-guile@gnu.org])
 AC_CONFIG_AUX_DIR([build-aux])
+AC_CONFIG_MACRO_DIR([m4])
 AC_COPYRIGHT(GUILE_CAIRO_CONFIGURE_COPYRIGHT)
 
 AM_CONFIG_HEADER(config.h)

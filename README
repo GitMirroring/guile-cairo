@@ -1,5 +1,5 @@
 Guile-Cairo README
-Last updated 23 April 2011.
+Last updated 1 October 2018.
 
 
 About Guile-Cairo
@@ -111,10 +111,19 @@ objects like cairo_font_options_t.
 Known bugs
 ==================
 
-(Reported by CK Jester-Young) The documentation for cairo-pdf-surface-create
-specifies the arguments as (filename width-in-points height-in-points). In
-actuality, it's (sx sy [filename]), where an unspecified filename means the
-output is sent to the current output port.
+[https://bugs.freedesktop.org/show_bug.cgi?id=30510] Reported by CK Jester-Young
+
+The documentation for cairo-pdf-surface-create specifies the arguments as
+(filename width-in-points height-in-points). In actuality, it's (sx sy
+[filename]), where an unspecified filename means the output is sent to the
+current output port.
+
+This bug hasn't been fixed because of inability to regenerate the
+documentation. Any help in this sense is appreciated. Please have a look at
+
+- doc/README
+- commit 8e73e952f8797159719b770fafecbdcb6f87152c
+- https://lists.gnu.org/archive/html/guile-user/2018-08/msg00117.html
 
 
 Copying Guile-Cairo
@@ -137,7 +146,7 @@ Build dependencies
 
 * Guile 1.8.0 or newer
   http://www.gnu.org/software/guile/
-* Cairo 1.2.0 or newer
+* Cairo 1.10.0 or newer
   http://cairographics.org/
 
 

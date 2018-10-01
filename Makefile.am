@@ -23,6 +23,9 @@ env: Makefile env.in
 	chmod +x env
 
 BUILT_SOURCES = env
+
+ACLOCAL_AMFLAGS = -I m4
+
 CLEANFILES = env
 
 scmdir=$(prefix)/share/guile/site
