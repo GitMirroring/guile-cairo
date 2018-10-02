@@ -3,12 +3,13 @@
 
     (h3 "dependencies")
 
-    (p (code "guile-cairo") " wraps the API from Cairo version 1.10 and
-later, though you can build it with Cairo as old as 1.2.")
+    (p (code "guile-cairo") " wraps the API from "
+       (a (@ (href "http://cairographics.org")) "Cairo")
+       " version 1.10 and later.")
 
     (p (code "guile-cairo") " works with the current "
-       (a (@ (href "http://www.gnu.org/software/guile/")) "Guile") "
-version 2.0, as well as with the previous 1.8 stable series.")
+       (a (@ (href "http://www.gnu.org/software/guile/")) "Guile")
+       " version 2.2, as well as with the previous 1.8 and 2.0 stable series.")
 
     (h3 "source repository")
 
@@ -18,9 +19,9 @@ version 2.0, as well as with the previous 1.8 stable series.")
 
     (pre "git clone git://git.savannah.nongnu.org/guile-cairo.git\n"
          "cd guile-cairo\n"
-         "./autogen.sh --prefix=... && make")
+         "./autogen.sh && ./configure --prefix=YOUR-PREFIX && make")
 
-    (p "At that point you can install guile-cairo with " 
+    (p "At that point you can install guile-cairo with "
        (code "make install") ", or run it uninstalled using the "
        (code "env") " script.")
 
@@ -35,8 +36,7 @@ version 2.0, as well as with the previous 1.8 stable series.")
     (p "File bug reports, etc in
 our " (a (@ (href "https://bugs.freedesktop.org/enter_bug.cgi?product=guile-cairo")) "bug
 tracker") " hosted by freedesktop.org. If you're more of the mailing
-list type, you can send queries to " (code "guile-user") ", and copy Andy
-Wingo (" (code "wingo@pobox.com") ").")
+list type, you can send queries to " (code "guile-user") ".")
 
     (h3 "gna project page")
 

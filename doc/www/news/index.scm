@@ -5,6 +5,7 @@
      (@ (date "1 October 2018")
         (title "Guile-Cairo 1.10.0 available"))
      "Guile-Cairo 1.10.0 has been released.  This is a maintenance release.")
+
     (news
      (@ (date "22 November 2011")
         (title "Guile-Cairo moved to savannah; 1.9.91 available"))

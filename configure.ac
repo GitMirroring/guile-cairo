@@ -25,7 +25,7 @@ AC_PREREQ(2.52)
 
 AC_INIT([guile-cairo],
         m4_esyscmd([build-aux/git-version-gen --match v1.10.0\* .tarball-version]),
-        [bug-guile@gnu.org])
+        [guile-user@gnu.org])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
 AC_COPYRIGHT(GUILE_CAIRO_CONFIGURE_COPYRIGHT)
