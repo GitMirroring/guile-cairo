@@ -148,7 +148,11 @@ Build dependencies
   http://www.gnu.org/software/guile/
 * Cairo 1.10.0 or newer
   http://cairographics.org/
+* guile-lib 0.1.6 or newer (only for `make check')
+  https://www.nongnu.org/guile-lib
 
+See 'Known bugs' in this file and doc/README if you wish to rebuild the
+documentation.
 
 Installation quickstart
 =======================

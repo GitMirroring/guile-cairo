@@ -11,6 +11,9 @@
        (a (@ (href "http://www.gnu.org/software/guile/")) "Guile")
        " version 2.2, as well as with the previous 1.8 and 2.0 stable series.")
 
+    (p "Additionally, " (code "make check") " requires "
+       (a (@ (href "")) (code "guile-lib")) " version 0.1.6 or later.")
+
     (h3 "source repository")
 
     (p "guile-cairo is managed with "
