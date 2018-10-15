@@ -1,5 +1,5 @@
 /* guile-cairo
- * Copyright (C) 2007, 2011 Andy Wingo <wingo at pobox dot com>
+ * Copyright (C) 2007, 2011, 2018 Andy Wingo <wingo at pobox dot com>
  *
  * guile-cairo-vector-types.c: Cairo for Guile
  *
@@ -233,7 +233,7 @@ scm_from_cairo_text_clusters (SCM str, cairo_text_cluster_t *clusters,
 #if SCM_NEEDS_COMPAT (2, 0, 0)
           num_bytes--;
 #else
-          scm_t_wchar c = SCM_CHAR (scm_c_string_ref (str, n++));
+          wchar_t c = SCM_CHAR (scm_c_string_ref (str, n++));
           
           if (c < 0x80)
             num_bytes -= 1;
@@ -290,7 +290,7 @@ scm_fill_cairo_text_clusters (SCM str, SCM scm,
 #if SCM_NEEDS_COMPAT (2, 0, 0)
           num_bytes++;
 #else
-          scm_t_wchar c = SCM_CHAR (scm_c_string_ref (str, n++));
+          wchar_t c = SCM_CHAR (scm_c_string_ref (str, n++));
           
           if (c < 0x80)
             num_bytes += 1;

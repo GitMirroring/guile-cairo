@@ -1,5 +1,5 @@
 /* guile-cairo
- * Copyright (C) 2007, 2011, 2012, 2014 Andy Wingo <wingo at pobox dot com>
+ * Copyright (C) 2007, 2011, 2012, 2014, 2018 Andy Wingo <wingo at pobox dot com>
  *
  * guile-cairo.c: Cairo for Guile
  *
@@ -17,6 +17,8 @@
  * License along with this program; if not, see
  * <http://www.gnu.org/licenses/>.
  */
+
+#include <string.h>
 
 #include <libguile.h>
 
@@ -2429,13 +2431,13 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_create_for_data, "cairo-image-surface
                    "")
 {
   size_t data_len;
-  scm_t_uint8 *data_ptr;
+  uint8_t *data_ptr;
   cairo_format_t iformat;
   int iwidth, iheight, istride;
   cairo_surface_t *surf;
 
   data_len = scm_c_bytevector_length (data);
-  data_ptr = (scm_t_uint8 *) SCM_BYTEVECTOR_CONTENTS (data);
+  data_ptr = (uint8_t *) SCM_BYTEVECTOR_CONTENTS (data);
   iformat = scm_to_cairo_format (format);
   iwidth = scm_to_int (width);
   iheight = scm_to_int (height);
@@ -2470,8 +2472,8 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_create_for_data, "cairo-image-surface
                             (iformat, iwidth))),
                SCM_EOL);
 
-  if ((scm_t_uint64) data_len
-      != ((scm_t_uint64) iheight) * ((scm_t_uint64) istride))
+  if ((uint64_t) data_len
+      != ((uint64_t) iheight) * ((uint64_t) istride))
     scm_error (scm_from_utf8_symbol ("cairo-error"),
                NULL,
                "Data side and image dimensions do not match",
@@ -2529,7 +2531,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_set_data, "cairo-image-surface-set-da
   size_t len;
   unsigned char *ptr;
   size_t data_len;
-  scm_t_uint8 *data_ptr;
+  uint8_t *data_ptr;
 
   csurf = scm_to_cairo_surface (surf);
   height = cairo_image_surface_get_height (csurf);
@@ -2544,7 +2546,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_set_data, "cairo-image-surface-set-da
                SCM_EOL, SCM_EOL);
   
   data_len = scm_c_bytevector_length (data);
-  data_ptr = (scm_t_uint8 *) SCM_BYTEVECTOR_CONTENTS (data);
+  data_ptr = (uint8_t *) SCM_BYTEVECTOR_CONTENTS (data);
 
   len = ((size_t) height) * ((size_t) stride);
   if (len != data_len)
