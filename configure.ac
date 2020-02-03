@@ -1,6 +1,6 @@
 define(GUILE_CAIRO_CONFIGURE_COPYRIGHT,[[
 
-Copyright (C) 2007, 2011-2012, 2014, 2017 Andy Wingo <wingo@pobox.com>
+Copyright (C) 2007, 2011-2012, 2014, 2017, 2020 Andy Wingo <wingo@pobox.com>
 Copyright (C) 2011 Patrick Bernaud <patrickb@chez.com>
 Copyright (C) 2018 Daniel Llorens <daniel.llorens@bluewin.ch>
 Copyright (C) 2018 David Pirotte <david@altosw.be>
@@ -76,22 +76,9 @@ AC_SUBST(AM_LDFLAGS)
 #
 # Check for Guile
 #
-GUILE_EFFECTIVE_VERSION=no
-all_versions="3.0 2.2 2.0 1.8"
-for v in $all_versions; do
-  if test $GUILE_EFFECTIVE_VERSION = no; then
-    AC_MSG_NOTICE([checking for Guile $v.x])
-    PKG_CHECK_MODULES(GUILE, guile-$v, [GUILE_EFFECTIVE_VERSION=$v], [true])
-  fi
-done
-
+GUILE_PKG
+GUILE_FLAGS
 AC_SUBST(GUILE_EFFECTIVE_VERSION)
-
-if test $GUILE_EFFECTIVE_VERSION = no; then
-  AC_MSG_ERROR([Failed to find Guile.  Is it installed?])
-else
-  AC_MSG_NOTICE([found Guile $GUILE_EFFECTIVE_VERSION.x])
-fi
 
 PKG_CHECK_MODULES(CAIRO, cairo >= 1.10.0)
 AC_SUBST(CAIRO_LIBS)
