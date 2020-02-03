@@ -1,5 +1,5 @@
 /* guile-cairo
- * Copyright (C) 2007, 2011, 2012, 2014, 2018 Andy Wingo <wingo at pobox dot com>
+ * Copyright (C) 2007, 2011, 2012, 2014, 2018, 2020 Andy Wingo <wingo at pobox dot com>
  *
  * guile-cairo.c: Cairo for Guile
  *
@@ -41,12 +41,18 @@
 
 static cairo_user_data_key_t scm_cairo_key;
 
-#if SCM_MAJOR_VERSION >= 2
-#define UNPROTECT (cairo_destroy_func_t)scm_gc_unprotect_object
-#else
-/* We can't unprotect an object from within GC, so just leak memory.  */
-#define UNPROTECT NULL
-#endif
+static void*
+protect_scm (SCM val)
+{
+  scm_gc_protect_object (val);
+  return SCM2PTR (val);
+}
+
+static void
+unprotect_scm (void *val)
+{
+  scm_gc_unprotect_object (PTR2SCM (val));
+}
 
 /* cairo_device_t checking return */
 #define DCHKRET(sdv,ret)                                                \
@@ -1630,10 +1636,9 @@ set_user_font_func (cairo_font_face_t *font_face,
 
   if (!data)
     {
-      data = SCM2PTR (scm_gc_protect_object
-                      (scm_c_make_vector (USER_FONT_N_FUNCS, SCM_BOOL_F)));
+      data = protect_scm (scm_c_make_vector (USER_FONT_N_FUNCS, SCM_BOOL_F));
       cairo_font_face_set_user_data (font_face, &scm_cairo_key,
-                                     data, UNPROTECT);
+                                     data, unprotect_scm);
     }
 
   scm_c_vector_set_x (PTR2SCM (data), idx, func);
@@ -2394,6 +2399,58 @@ SCM_DEFINE_PUBLIC (scm_cairo_surface_get_fallback_resolution, "cairo-surface-get
 }
 #endif
 
+SCM_DEFINE_PUBLIC (scm_cairo_surface_get_mime_data, "cairo-surface-get-mime-data", 2, 0, 0,
+                   (SCM surf, SCM mime_type),
+                   "")
+{
+  scm_dynwind_begin (0);
+  char *c_mime_type = scm_to_utf8_string (mime_type);
+  scm_dynwind_free (c_mime_type);
+
+  const unsigned char *c_data = NULL;
+  size_t len = 0;
+  cairo_surface_get_mime_data (scm_to_cairo_surface (surf),
+                               c_mime_type, &c_data, &len);
+  scm_dynwind_end ();
+
+  scm_c_check_cairo_status
+    (cairo_surface_status (scm_to_cairo_surface (surf)), NULL);
+
+  if (!c_data)
+    return SCM_BOOL_F;
+
+  SCM ret = scm_c_make_bytevector (len);
+  memcpy (SCM_BYTEVECTOR_CONTENTS (ret), c_data, len);
+  return ret;
+}
+
+SCM_DEFINE_PUBLIC (scm_cairo_surface_set_mime_data, "cairo-surface-set-mime-data", 3, 0, 0,
+                   (SCM surf, SCM mime_type, SCM data),
+                   "")
+{
+  scm_dynwind_begin (0);
+  char *c_mime_type = scm_to_utf8_string (mime_type);
+  scm_dynwind_free (c_mime_type);
+
+  if (scm_is_false (data)) {
+    cairo_surface_set_mime_data (scm_to_cairo_surface (surf),
+                                 c_mime_type, NULL, 0, NULL, NULL);
+  } else {
+    size_t len = scm_c_bytevector_length (data);
+    const void *c_data = SCM_BYTEVECTOR_CONTENTS (data);
+
+    cairo_surface_set_mime_data (scm_to_cairo_surface (surf),
+                                 c_mime_type,
+                                 c_data, len,
+                                 protect_scm (data),
+                                 unprotect_scm);
+  }
+
+  scm_dynwind_end ();
+
+  SCHKRET (surf, SCM_UNSPECIFIED);
+}
+
 #if CAIRO_VERSION >= CAIRO_VERSION_ENCODE(1,6,0)
 SCM_DEFINE_PUBLIC (scm_cairo_surface_copy_page, "cairo-surface-copy-page", 1, 0, 0,
                    (SCM surf),
@@ -2486,7 +2543,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_image_surface_create_for_data, "cairo-image-surface
   cairo_surface_set_user_data (surf,
                                &scm_cairo_key,
                                SCM2PTR (scm_gc_protect_object (data)),
-                               UNPROTECT);
+                               unprotect_scm);
 
   SCONSRET (surf);
 }
