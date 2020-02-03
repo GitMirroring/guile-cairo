@@ -1,5 +1,5 @@
 /* guile-cairo
- * Copyright (C) 2007, 2011 Andy Wingo <wingo at pobox dot com>
+ * Copyright (C) 2007, 2011, 2020 Andy Wingo <wingo at pobox dot com>
  *
  * guile-cairo-compat.c: Guile 1.8 support
  *
@@ -23,46 +23,8 @@
 #include "guile-cairo-compat.h"
 
 
-#if SCM_NEEDS_COMPAT (2, 0, 0)
+#if SCM_NEEDS_COMPAT (3, 0, 0)
 
-SCM
-scm_from_utf8_stringn (const char *str, size_t n)
-{
-  /* Assume the user is in a UTF-8 locale. */
-  return scm_from_locale_stringn (str, n);
-}
+/* If backwards-compatibility code is needed, add it here.  */
 
-char*
-scm_to_utf8_stringn (SCM str, size_t *n)
-{
-  /* Assume the user is in a UTF-8 locale. */
-  return scm_to_locale_stringn (str, n);
-}
-
-SCM
-scm_from_utf8_string (const char *str)
-{
-  return scm_from_utf8_stringn (str, -1);
-}
-
-char*
-scm_to_utf8_string (SCM str)
-{
-  return scm_to_utf8_stringn (str, NULL);
-}
-
-SCM
-scm_from_utf8_symbol (const char *str)
-{
-  /* Assume the user is in a UTF-8 locale. */
-  return scm_from_locale_symbol (str);
-}
-
-char*
-scm_to_utf8_symbol (SCM sym)
-{
-  /* Assume the user is in a UTF-8 locale. */
-  return scm_to_locale_string (scm_symbol_to_string (sym));
-}
-
-#endif /* NEEDS_COMPAT (2.0) */
+#endif /* NEEDS_COMPAT (3.0) */

@@ -1,5 +1,5 @@
 /* guile-cairo
- * Copyright (C) 2007, 2011 Andy Wingo <wingo at pobox dot com>
+ * Copyright (C) 2007, 2011, 2020 Andy Wingo <wingo at pobox dot com>
  *
  * guile-cairo-compat.h: Guile 1.8 compatibility
  *
@@ -33,17 +33,11 @@
 
 
 
-#if SCM_NEEDS_COMPAT (2, 0, 0)
-SCM scm_from_utf8_stringn (const char *str, size_t len);
-char* scm_to_utf8_stringn (SCM str, size_t *len);
+#if SCM_NEEDS_COMPAT (3, 0, 0)
 
-SCM scm_from_utf8_string (const char *str);
-char* scm_to_utf8_string (SCM str);
+/* If backwards-compatibility shims are needed, declare them here.  */
 
-SCM scm_from_utf8_symbol (const char *str);
-char* scm_to_utf8_symbol (SCM str);
-
-#endif /* NEEDS_COMPAT (2.0) */
+#endif /* NEEDS_COMPAT (3.0) */
 
 
 
