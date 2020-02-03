@@ -1,9 +1,11 @@
 
 @c %start of fragment
 
-@deffn Function cairo-pdf-surface-create  (@var{filename}@tie{}@code{<char>}) (@var{width-in-points}@tie{}@code{<double>}) (@var{height-in-points}@tie{}@code{<double>}) @result{}@tie{} (@var{ret}@tie{}@code{<cairo-surface-t >})
+@deffn Function cairo-pdf-surface-create  (@var{width-in-points}@tie{}@code{<double>}) (@var{height-in-points}@tie{}@code{<double>}) [(@var{filename}@tie{}@code{<char>})] @result{}@tie{} (@var{ret}@tie{}@code{<cairo-surface-t >})
 Creates a PDF surface of the specified size in points to be written to
-@var{filename}.
+@var{filename}. If @var{filename} is not given, the output is sent to
+the current output port.
+
 
 @table @var
 @item filename

@@ -1,7 +1,7 @@
 
 @c %start of fragment
 
-@deffn Function cairo-ps-surface-create  (@var{filename}@tie{}@code{<char>}) (@var{width-in-points}@tie{}@code{<double>}) (@var{height-in-points}@tie{}@code{<double>}) @result{}@tie{} (@var{ret}@tie{}@code{<cairo-surface-t >})
+@deffn Function cairo-ps-surface-create  (@var{width-in-points}@tie{}@code{<double>}) (@var{height-in-points}@tie{}@code{<double>}) (@var{filename}@tie{}@code{<char>}) @result{}@tie{} (@var{ret}@tie{}@code{<cairo-surface-t >})
 Creates a PostScript surface of the specified size in points to be
 written to @var{filename}. See @code{cairo-ps-surface-create-for-stream}
 for a more flexible mechanism for handling the PostScript output than
