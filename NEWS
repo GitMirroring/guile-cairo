@@ -4,6 +4,16 @@ Guile-Cairo NEWS
 Guile-Cairo wraps the Cairo graphics library for Guile Scheme.
 
 
+guile-cairo 1.11.0 -- 2020-05-13
+================================
+
+* New bindings cairo-surface-get-mime-data, cairo-surface-set-mime-data.
+
+* Compatibility with Guile 1.8 has been dropped.
+
+* Documentation fixes.
+
+
 guile-cairo 1.10.0 -- 2018-10-01
 ================================
 

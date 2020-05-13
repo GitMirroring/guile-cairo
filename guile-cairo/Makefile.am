@@ -60,7 +60,7 @@ DOT_X_FILES = $(C_FILES:.c=.x)
 DOT_DOC_FILES = $(C_FILES:.c=.doc)
 
 guile-cairo.texi: $(DOT_DOC_FILES)
-	cat $(DOT_DOC_FILES) | guile-snarf-docs-texi > $@ \
+	cat $(DOT_DOC_FILES) | guild snarf-check-and-output-texi > $@ \
 	|| { rm $@; false; }
 
 guile-cairo-procedures.txt: guile-cairo.texi

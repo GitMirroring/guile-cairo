@@ -4,16 +4,16 @@
 @settitle Guile-Cairo
 @c %**end of header
 
-@set VERSION 1.10
-@set UPDATED 23 April 2011
+@set VERSION 1.11
+@set UPDATED 13 May 2020
 
-@copying 
+@copying
 This manual is for Guile-Cairo (version @value{VERSION}, updated
 @value{UPDATED})
 
-Copyright 2002-2011 Carl Worth and others
+Copyright 2002-2020 Carl Worth and others
 
-@quotation 
+@quotation
 @c For more information, see COPYING.docs in the guile-cairo
 @c distribution.
 Permission is granted to copy, distribute and/or modify this document
@@ -24,27 +24,27 @@ version 2.1 or the Mozilla Public License (MPL) version 1.1.
 @end copying
 
 @dircategory The Algorithmic Language Scheme
-@direntry 
+@direntry
 * Guile-Cairo: (guile-cairo.info).  Scheme vector graphics with Cairo.
 @end direntry
 
-@titlepage 
+@titlepage
 @title Guile-Cairo
 @subtitle version @value{VERSION}, updated @value{UPDATED}
 @author Carl Worth
 @author Andy Wingo
 @author (many others)
-@page 
+@page
 @vskip 0pt plus 1filll
-@insertcopying 
+@insertcopying
 @end titlepage
 
-@ifnottex 
+@ifnottex
 @node Top
 @top Guile-Cairo
 
 
-@insertcopying 
+@insertcopying
 @menu
 * cairo_t::                     The cairo drawing context
 * Paths::                       Creating paths and manipulating path data
@@ -84,8 +84,8 @@ version 2.1 or the Mozilla Public License (MPL) version 1.1.
 
 @end ifnottex
 
-@iftex 
-@shortcontents 
+@iftex
+@shortcontents
 @end iftex
 
 @c Drawing

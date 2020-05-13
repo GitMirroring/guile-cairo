@@ -46,6 +46,8 @@ by hand. If you want to do so yourself, you will need:
  * guile-lib > 0.1.4, or from bzr after 28 July 2007;
  * guile-gnome-platform > 2.15.93, or from bzr after 27 July 2007.
    (Really all you need is the glib module, which has gtk-doc.scm.)
+ * guild, which is distributed with Guile.
+ * guile-snarf-docs from Guile's build directory (should be in $PATH)
 
 Then you simply type `make generate-defuns' in doc/.
 

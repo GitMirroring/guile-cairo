@@ -9,10 +9,10 @@
 
     (p (code "guile-cairo") " works with the current "
        (a (@ (href "http://www.gnu.org/software/guile/")) "Guile")
-       " version 2.2, as well as with the previous 1.8 and 2.0 stable series.")
+       " version 3.0, as well as with the previous 2.2 and 2.0 stable series.")
 
     (p "Additionally, " (code "make check") " requires "
-       (a (@ (href "")) (code "guile-lib")) " version 0.1.6 or later.")
+       (a (@ (href "http://www.non-gnu.org/guile-lib")) (code "guile-lib")) " version 0.1.6 or later.")
 
     (h3 "source repository")
 
@@ -36,10 +36,9 @@
 
     (h3 "patches and bug reports")
 
-    (p "File bug reports, etc in
-our " (a (@ (href "https://bugs.freedesktop.org/enter_bug.cgi?product=guile-cairo")) "bug
-tracker") " hosted by freedesktop.org. If you're more of the mailing
-list type, you can send queries to " (code "guile-user") ".")
+    (p "Our old " (a (@ (href
+"https://bugs.freedesktop.org/enter_bug.cgi?product=guile-cairo")) "bug tracker") " is being
+discontinued. While we find a new place, you can send queries to " (code "guile-user") ".")
 
     (h3 "gna project page")
 

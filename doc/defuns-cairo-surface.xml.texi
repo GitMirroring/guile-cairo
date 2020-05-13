@@ -358,7 +358,7 @@ fresh bytevector holding a copy of the data
 
 @end table
 
-Since 1.10
+Since 1.11
 
 @end deffn
 
@@ -404,7 +404,7 @@ remove the association
 
 @end table
 
-Since 1.10
+Since 1.11
 
 @end deffn
 
