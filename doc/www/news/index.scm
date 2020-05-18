@@ -4,8 +4,7 @@
     (news
      (@ (date "13 May 2020")
         (title "Guile-Cairo 1.11.0 available"))
-     "Guile-Cairo 1.11.0 has been released, removing support for Guile 1.8.
-This is a prerelease.")
+     "Guile-Cairo 1.11.0 has been released, removing support for Guile 1.8.")
 
     (news
      (@ (date "1 October 2018")

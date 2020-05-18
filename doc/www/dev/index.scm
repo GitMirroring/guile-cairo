@@ -36,9 +36,9 @@
 
     (h3 "patches and bug reports")
 
-    (p "Our old " (a (@ (href
-"https://bugs.freedesktop.org/enter_bug.cgi?product=guile-cairo")) "bug tracker") " is being
-discontinued. While we find a new place, you can send queries to " (code "guile-user") ".")
+    (p "Please send queries to the "
+       (a (@ (href "https://lists.gnu.org/mailman/listinfo/guile-user/")) "guile-user")
+       " mailing list.")
 
     (h3 "gna project page")
 

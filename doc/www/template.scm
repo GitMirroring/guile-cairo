@@ -27,11 +27,7 @@
                     ))
              " ")
           " "
-          (a (@ (href "http://git.savannah.nongnu.org/cgit/guile-cairo.git/")) "code")
-          " "
-          (a (@ (href "http://bugs.freedesktop.org/buglist.cgi?product=guile-cairo")) "bug list")
-          " "
-          (a (@ (href "https://bugs.freedesktop.org/enter_bug.cgi?product=guile-cairo")) "new bug")))
+          (a (@ (href "http://git.savannah.nongnu.org/cgit/guile-cairo.git/")) "code")))
   `(html
     (head (title ,title)
           (meta (@ (name "Generator")
