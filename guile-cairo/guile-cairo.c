@@ -2408,7 +2408,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_surface_get_mime_data, "cairo-surface-get-mime-data
   scm_dynwind_free (c_mime_type);
 
   const unsigned char *c_data = NULL;
-  size_t len = 0;
+  unsigned long len = 0;
   cairo_surface_get_mime_data (scm_to_cairo_surface (surf),
                                c_mime_type, &c_data, &len);
   scm_dynwind_end ();
