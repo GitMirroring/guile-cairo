@@ -4,8 +4,8 @@
 @settitle Guile-Cairo
 @c %**end of header
 
-@set VERSION 1.11
-@set UPDATED 13 May 2020
+@set VERSION 1.11.1
+@set UPDATED 20 May 2020
 
 @copying
 This manual is for Guile-Cairo (version @value{VERSION}, updated

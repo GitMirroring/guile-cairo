@@ -4,6 +4,12 @@ Guile-Cairo NEWS
 Guile-Cairo wraps the Cairo graphics library for Guile Scheme.
 
 
+guile-cairo 1.11.1 -- 2020-05-20
+================================
+
+* Builds in freebsd (i386, armv7, amd64).
+
+
 guile-cairo 1.11.0 -- 2020-05-13
 ================================
 
