@@ -77,8 +77,14 @@ AC_SUBST(AM_LDFLAGS)
 # Check for Guile
 #
 GUILE_PKG
+GUILE_PROGS
 GUILE_FLAGS
 AC_SUBST(GUILE_EFFECTIVE_VERSION)
+
+if test "$cross_compiling" != no; then
+   GUILE_TARGET="--target=$host_alias"
+   AC_SUBST([GUILE_TARGET])
+fi
 
 PKG_CHECK_MODULES(CAIRO, cairo >= 1.10.0)
 AC_SUBST(CAIRO_LIBS)

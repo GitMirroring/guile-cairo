@@ -27,6 +27,12 @@ Makefile.in
 /guile-cairo/*.x
 *.la
 *.lo
+*.go
 /libtool
 /stamp-h1
 /config.h.in~
+/m4/libtool.m4
+/m4/ltoptions.m4
+/m4/ltsugar.m4
+/m4/ltversion.m4
+/m4/lt~obsolete.m4
