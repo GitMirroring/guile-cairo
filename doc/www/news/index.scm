@@ -2,6 +2,11 @@
   '((h2 "news")
 
     (news
+     (@ (date "19 November 2020")
+        (title "Guile-Cairo 1.11.2 available"))
+     "Guile-Cairo 1.11.2 has been released. This is a bugfix release.")
+
+    (news
      (@ (date "20 May 2020")
         (title "Guile-Cairo 1.11.1 available"))
      "Guile-Cairo 1.11.1 has been released. This is a bugfix release.")

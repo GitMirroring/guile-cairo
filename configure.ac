@@ -24,7 +24,7 @@ License along with this program.  If not, see
 AC_PREREQ(2.52)
 
 AC_INIT([guile-cairo],
-        m4_esyscmd([build-aux/git-version-gen --match v1.11.1\* .tarball-version]),
+        m4_esyscmd([build-aux/git-version-gen --match v1.11.2\* .tarball-version]),
         [guile-user@gnu.org])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
@@ -37,7 +37,7 @@ AM_INIT_AUTOMAKE([1.14 gnu -Wno-portability -Wno-syntax \
 AM_MAINTAINER_MODE([enable])
 AM_SILENT_RULES([yes])
 
-AC_SUBST(VERSION, 1.11.1)
+AC_SUBST(VERSION, 1.11.2)
 
 AC_ISC_POSIX
 AC_PROG_CC
