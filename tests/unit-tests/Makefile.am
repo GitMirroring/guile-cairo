@@ -17,9 +17,9 @@
 # <http://www.gnu.org/licenses/>.
 
 TESTS= \
+	context-pointer.scm \
 	api-stability.scm	\
-	version.scm		\
-	context-pointer.scm
+	version.scm
 
 TESTS_ENVIRONMENT=\
 	API_FILE=$(srcdir)/cairo.api $(top_builddir)/env guile -s

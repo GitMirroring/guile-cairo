@@ -3526,7 +3526,7 @@ cairo_svg_version_to_string (cairo_svg_version_t version);
 #endif /* CAIRO_HAS_SVG_SURFACE */
 
 
-SCM_DEFINE_PUBLIC (scm_context2cairo_pointer, "context->cairo-pointer", 1, 0, 0,
+SCM_DEFINE_PUBLIC (scm_cairo_context2pointer, "cairo-context->pointer", 1, 0, 0,
                    (SCM scr),
                    "")
 {

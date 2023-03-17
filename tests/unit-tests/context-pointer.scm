@@ -23,7 +23,7 @@
 (define-method (test-context-pointer (self <test-context-pointer>))
   (let* ((cs (cairo-image-surface-create 'argb32 140 100))
          (cr (cairo-create cs)))
-    (assert (context->cairo-pointer cr))
-    (assert (cairo-pointer->context (context->cairo-pointer cr)))))
+    (assert (cairo-context->pointer cr))
+    (assert (cairo-pointer->context (cairo-context->pointer cr)))))
 
 (exit-with-summary (run-all-defined-test-cases))
