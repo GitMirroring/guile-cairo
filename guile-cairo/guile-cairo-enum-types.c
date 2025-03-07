@@ -149,6 +149,25 @@ static EnumPair _operator[] = {
   {CAIRO_OPERATOR_XOR, "xor"},
   {CAIRO_OPERATOR_ADD, "add"},
   {CAIRO_OPERATOR_SATURATE, "saturate"},
+#if CAIRO_VERSION >= CAIRO_VERSION_ENCODE(1,10,0)
+/* blending modes, since Cairo 1.10 */
+  {CAIRO_OPERATOR_MULTIPLY, "multiply"},
+  {CAIRO_OPERATOR_SCREEN, "screen"},
+  {CAIRO_OPERATOR_OVERLAY, "overlay"},
+  {CAIRO_OPERATOR_DARKEN, "darken"},
+  {CAIRO_OPERATOR_LIGHTEN, "lighten"},
+  {CAIRO_OPERATOR_COLOR_DODGE, "color-dodge"},
+  {CAIRO_OPERATOR_COLOR_BURN, "color-burn"},
+  {CAIRO_OPERATOR_HARD_LIGHT, "hard-light"},
+  {CAIRO_OPERATOR_SOFT_LIGHT, "soft-light"},
+  {CAIRO_OPERATOR_DIFFERENCE, "difference"},
+  {CAIRO_OPERATOR_EXCLUSION, "exclusion"},
+/* non-separable blend modes */
+  {CAIRO_OPERATOR_HSL_HUE, "hsl-hue"},
+  {CAIRO_OPERATOR_HSL_SATURATION, "hsl-saturation"},
+  {CAIRO_OPERATOR_HSL_COLOR, "hsl-color"},
+  {CAIRO_OPERATOR_HSL_LUMINOSITY, "hsl-luminosity"},
+#endif
   {0, NULL}
 };
 
