@@ -809,7 +809,7 @@ SCM_DEFINE_PUBLIC (scm_cairo_mask, "cairo-mask", 2, 0, 0,
   CCHKRET (ctx, SCM_UNSPECIFIED);
 }
 
-SCM_DEFINE_PUBLIC (scm_cairo_mask_surface, "cairo-mask-surface", 2, 0, 0,
+SCM_DEFINE_PUBLIC (scm_cairo_mask_surface, "cairo-mask-surface", 4, 0, 0,
                    (SCM ctx, SCM surf, SCM x, SCM y),
                    "")
 {
